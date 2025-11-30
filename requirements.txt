@@ -1,0 +1,7 @@
+beautifulsoup4==4.12.2
+requests==2.31.0
+selenium==4.15.2
+pytest==7.4.3
+hypothesis==6.92.1
+pyyaml==6.0.1
+apscheduler==3.10.4

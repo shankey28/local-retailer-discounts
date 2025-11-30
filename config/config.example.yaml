@@ -1,0 +1,71 @@
+# Discount Scraper System Configuration
+# Copy this file to config.yaml and update with your settings
+
+scraping:
+  # Daily scraping schedule (24-hour format HH:MM)
+  schedule: "06:00"
+  
+  # Delay between requests to avoid rate limiting (seconds)
+  rate_limit_delay_seconds: 2
+  
+  # Maximum retry attempts for failed requests
+  max_retries: 3
+  
+  # User agents for rotation (helps avoid detection)
+  user_agents:
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+    - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+    - "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
+
+location:
+  # Your location coordinates (used for filtering nearby stores)
+  latitude: 37.7749
+  longitude: -122.4194
+  
+  # Maximum distance from your location (kilometers)
+  max_distance_km: 25
+
+email:
+  # SMTP server settings
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 587
+  smtp_username: "your-email@gmail.com"
+  smtp_password: "your-app-password"
+  
+  # Email sender information
+  from_address: "deals@example.com"
+  from_name: "Daily Deals"
+  
+  # Daily email distribution schedule (24-hour format HH:MM)
+  distribution_schedule: "08:00"
+
+database:
+  # Database type: sqlite or postgresql
+  type: "sqlite"
+  
+  # For SQLite: path to database file
+  path: "./data/discounts.db"
+  
+  # For PostgreSQL (uncomment and configure if using):
+  # host: "localhost"
+  # port: 5432
+  # username: "dbuser"
+  # password: "dbpassword"
+  # database: "discounts"
+
+logging:
+  # Logging level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"
+  
+  # Path to log file
+  file_path: "./logs/scraper.log"
+  
+  # Maximum log file size before rotation (MB)
+  max_file_size_mb: 10
+  
+  # Number of backup log files to keep
+  backup_count: 5
+
+app:
+  # Base URL for the application (used in unsubscribe links)
+  base_url: "http://localhost:5000"
